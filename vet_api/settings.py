@@ -157,14 +157,14 @@ SPECTACULAR_SETTINGS = {
     "SCHEMA_PATH_PREFIX": r"/api/v[0-9]",
 
     "SERVE_PERMISSIONS": [
-            "base_auth.permissions.IsSuperUser",
-        ],
-        "SERVE_AUTHENTICATION": [
-            "rest_framework.authentication.SessionAuthentication",
-        ],
-        "SERVE_PUBLIC": True,
-        "SERVE_INCLUDE_SCHEMA": False,
-    }
+        "base_auth.permissions.CanViewAPIDocumentation",
+    ],
+    "SERVE_AUTHENTICATION": [
+        "rest_framework.authentication.SessionAuthentication",
+    ],
+    "SERVE_PUBLIC": True,
+    "SERVE_INCLUDE_SCHEMA": False,
+}
 
 if DEBUG:
     JWT_KEY_DIRECTORY = BASE_DIR / "secrets"

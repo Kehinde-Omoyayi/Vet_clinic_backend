@@ -57,6 +57,10 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = ["full_name"]
 
+    class Meta:
+        permissions = [
+            ("view_api_documentation", "Can view API documentation"),
+        ]
     def save(self, *args, **kwargs):
         """Track every persisted password change."""
 
