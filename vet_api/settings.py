@@ -103,16 +103,23 @@ PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.PBKDF2PasswordHasher",
 ]
 
+
+REDIS_CACHE_URL = config("REDIS_CACHE_URL", default="").strip()
+
+if not REDIS_CACHE_URL:
+    raise ImproperlyConfigured("REDIS_CACHE_URL must be configured.")
+
+if not DEBUG and REDIS_CACHE_URL.startswith(("redis://127.0.0.1", "redis://localhost")):
+    raise ImproperlyConfigured("Production Redis cannot use localhost.")
+
 CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.redis.RedisCache",
-        "LOCATION": config(
-            "REDIS_CACHE_URL",
-            default="redis://127.0.0.1:6379/0",
-        ),
+        "LOCATION": REDIS_CACHE_URL,
         "KEY_PREFIX": "vet_api",
     }
 }
+
 
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -157,7 +164,7 @@ SPECTACULAR_SETTINGS = {
     "SCHEMA_PATH_PREFIX": r"/api/v[0-9]",
 
     "REDOC_DIST": "https://cdn.jsdelivr.net/npm/redoc@2.5.4",
-    
+
     "SERVE_PERMISSIONS": [
         "base_auth.permissions.CanViewAPIDocumentation",
     ],
