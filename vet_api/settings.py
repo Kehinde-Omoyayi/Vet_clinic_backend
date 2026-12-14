@@ -15,9 +15,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = config("SECRET_KEY")
 
 ENVIRONMENT = config("ENVIRONMENT")
+
 DEBUG = config("DEBUG", cast=bool)
 
 ALLOWED_HOSTS = config("ALLOWED_HOSTS", cast=Csv())
+
+CSRF_TRUSTED_ORIGINS = config("CSRF_TRUSTED_ORIGINS", cast=Csv())
 
 
 INSTALLED_APPS = [
@@ -211,7 +214,8 @@ EMAIL_TIMEOUT = config("EMAIL_TIMEOUT", default=10, cast=float)
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [
     BASE_DIR / "static"
-] if (BASE_DIR / "static").exists() else []STATIC_ROOT = BASE_DIR / "staticfiles"
+] if (BASE_DIR / "static").exists() else []
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MEDIA_URL = "media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
