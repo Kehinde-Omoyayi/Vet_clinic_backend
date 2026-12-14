@@ -49,7 +49,7 @@ from .serializers import (
     MobileRefreshSerializer,
 )
 
-from .tasks import send_email_task
+#from .tasks import send_email_task
 
 
 User = get_user_model()
@@ -262,7 +262,8 @@ def _verify_and_consume_otp(purpose, email, code):
 # EMAIL DELIVERY
 # ==========================================================
 
-
+"""
+#no money for celery yet
 def _send_otp_email(user, code, purpose):
     if purpose == "registration":
         subject = "Verify your Veterinary API account"
@@ -295,6 +296,43 @@ def _send_otp_email(user, code, purpose):
     )
 
     return task.id
+"""
+
+def _send_otp_email(user, code, purpose):
+    if purpose == "registration":
+        subject = "Verify your Veterinary API account"
+        message = (
+            f"Hello {user.full_name},\n\n"
+            f"Your email verification code is {code}.\n\n"
+            "This code expires in 5 minutes.\n"
+            "If you did not initiate this request, please ignore this email."
+        )
+
+    elif purpose == "password_reset":
+        subject = "Veterinary API password reset"
+        message = (
+            f"Hello {user.full_name},\n\n"
+            f"Your password reset code is {code}.\n\n"
+            "This code expires in 5 minutes.\n"
+            "If you did not request this reset, please ignore this email."
+        )
+
+    else:
+        raise ValueError("Unsupported OTP purpose.")
+
+    sent = send_mail(
+        subject=subject,
+        message=message,
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        recipient_list=[user.email],
+        fail_silently=False,
+    )
+
+    if sent != 1:
+        raise RuntimeError("OTP email was not accepted by the email backend.")
+
+    return sent
+
 
 
 def _issue_and_send_otp(user, purpose):
