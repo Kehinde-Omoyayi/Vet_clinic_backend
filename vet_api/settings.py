@@ -156,6 +156,8 @@ SPECTACULAR_SETTINGS = {
 
     "SCHEMA_PATH_PREFIX": r"/api/v[0-9]",
 
+    "REDOC_DIST": "https://cdn.jsdelivr.net/npm/redoc@2.5.4",
+    
     "SERVE_PERMISSIONS": [
         "base_auth.permissions.CanViewAPIDocumentation",
     ],
