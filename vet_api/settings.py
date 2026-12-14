@@ -146,28 +146,25 @@ REST_FRAMEWORK = {
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "Veterinary API",
-    "DESCRIPTION": "Veterinary Clinic Backend API Documentation.",
+    "DESCRIPTION": "Api for Development",
+
     "VERSION": "1.0.0",
 
     "SERVE_INCLUDE_SCHEMA": False,
-    "SERVE_PUBLIC": True,
-
-    "SERVE_PERMISSIONS": [
-        "rest_framework.permissions.AllowAny",
-    ],
-
-    "SERVE_AUTHENTICATION": [],
 
     "COMPONENT_SPLIT_REQUEST": True,
 
-    "SWAGGER_UI_SETTINGS": {
-        "deepLinking": True,
-        "displayRequestDuration": True,
-        "filter": True,
-        "persistAuthorization": True,
-    },
-}
+    "SCHEMA_PATH_PREFIX": r"/api/v[0-9]",
 
+    "SERVE_PERMISSIONS": [
+            "base_auth.permissions.IsSuperUser",
+        ],
+        "SERVE_AUTHENTICATION": [
+            "rest_framework.authentication.SessionAuthentication",
+        ],
+        "SERVE_PUBLIC": True,
+        "SERVE_INCLUDE_SCHEMA": False,
+    }
 
 if DEBUG:
     JWT_KEY_DIRECTORY = BASE_DIR / "secrets"
