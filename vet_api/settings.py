@@ -175,9 +175,20 @@ SPECTACULAR_SETTINGS = {
     ],
 }
 
-JWT_PRIVATE_KEY = ( BASE_DIR / "secrets" / "jwt_private.pem").read_text()
 
-JWT_PUBLIC_KEY = ( BASE_DIR / "secrets" / "jwt_public.pem").read_text()
+if DEBUG:
+    JWT_KEY_DIRECTORY = BASE_DIR / "secrets"
+else:
+    JWT_KEY_DIRECTORY = Path("/etc/secrets")
+
+try:
+    JWT_PRIVATE_KEY = (JWT_KEY_DIRECTORY / "jwt_private.pem").read_text(encoding="utf-8")
+    JWT_PUBLIC_KEY = (JWT_KEY_DIRECTORY / "jwt_public.pem").read_text(encoding="utf-8")
+
+except FileNotFoundError as exc:
+    raise ImproperlyConfigured(
+        f"Required JWT key file is missing: {exc.filename}"
+    ) from exc
 
 
 SIMPLE_JWT = {
