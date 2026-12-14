@@ -146,33 +146,26 @@ REST_FRAMEWORK = {
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "Veterinary API",
-    "DESCRIPTION": "Api for Development",
-
+    "DESCRIPTION": "Veterinary Clinic Backend API Documentation.",
     "VERSION": "1.0.0",
 
     "SERVE_INCLUDE_SCHEMA": False,
-
-    "COMPONENT_SPLIT_REQUEST": True,
-
-    "SCHEMA_PATH_PREFIX": r"/api/v[0-9]",
+    "SERVE_PUBLIC": True,
 
     "SERVE_PERMISSIONS": [
-        "rest_framework.permissions.AllowAny"
-        if DEBUG
-        else "rest_framework.permissions.IsAdminUser"
+        "rest_framework.permissions.AllowAny",
     ],
+
+    "SERVE_AUTHENTICATION": [],
+
+    "COMPONENT_SPLIT_REQUEST": True,
 
     "SWAGGER_UI_SETTINGS": {
         "deepLinking": True,
         "displayRequestDuration": True,
         "filter": True,
+        "persistAuthorization": True,
     },
-
-    "TAGS": [
-        {"name": "Authentication", "description": "Registration, login, OTP verification and account security."},
-        {"name": "Users", "description": "User account and profile management."},
-        {"name": "Veterinary", "description": "Veterinary application endpoints."},
-    ],
 }
 
 
