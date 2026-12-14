@@ -181,14 +181,21 @@ if DEBUG:
 else:
     JWT_KEY_DIRECTORY = Path("/etc/secrets")
 
-try:
-    JWT_PRIVATE_KEY = (JWT_KEY_DIRECTORY / "jwt_private.pem").read_text(encoding="utf-8")
-    JWT_PUBLIC_KEY = (JWT_KEY_DIRECTORY / "jwt_public.pem").read_text(encoding="utf-8")
 
-except FileNotFoundError as exc:
-    raise ImproperlyConfigured(
-        f"Required JWT key file is missing: {exc.filename}"
-    ) from exc
+JWT_PRIVATE_KEY_PATH = JWT_KEY_DIRECTORY / "jwt_private.pem"
+JWT_PUBLIC_KEY_PATH = JWT_KEY_DIRECTORY / "jwt_public.pem"
+
+
+if not JWT_PRIVATE_KEY_PATH.is_file():
+    raise ImproperlyConfigured("JWT private key file is missing.")
+
+if not JWT_PUBLIC_KEY_PATH.is_file():
+    raise ImproperlyConfigured("JWT public key file is missing.")
+
+
+JWT_PRIVATE_KEY = JWT_PRIVATE_KEY_PATH.read_text(encoding="utf-8")
+JWT_PUBLIC_KEY = JWT_PUBLIC_KEY_PATH.read_text(encoding="utf-8")
+
 
 
 SIMPLE_JWT = {
