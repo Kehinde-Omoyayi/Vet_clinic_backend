@@ -254,10 +254,13 @@ USE_TZ = True
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # CELERY CONFIGURATION
-CELERY_BROKER_URL = config(
-    "CELERY_BROKER_URL",
-    default="redis://127.0.0.1:6379/1",
-)
+CELERY_BROKER_URL = config("CELERY_BROKER_URL", default=REDIS_CACHE_URL).strip()
+
+if not CELERY_BROKER_URL:
+    raise ImproperlyConfigured("CELERY_BROKER_URL must be configured.")
+
+if not DEBUG and CELERY_BROKER_URL.startswith(("redis://127.0.0.1", "redis://localhost")):
+    raise ImproperlyConfigured("Production Celery broker cannot use localhost.")
 
 CELERY_RESULT_BACKEND = None
 
